@@ -110,6 +110,8 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
 }
 
 .sheet-grid {
@@ -423,6 +425,44 @@ input[type="number"] {
   border-radius: 8px;
   background: rgba(245, 243, 230, 0.5);
   box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08), 0 0 15px rgba(218, 165, 32, 0.1);
+  page-break-before: always;
+}
+
+.notes-section {
+  margin: 1px 28px 28px 28px;
+  padding: 8px;
+  border: 2px solid #8b7d6b;
+  border-radius: 8px;
+  background: rgba(245, 243, 230, 0.5);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08), 0 0 15px rgba(218, 165, 32, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 150px;
+}
+
+.notes-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b8860b;
+  text-shadow: 0 0 5px rgba(218, 165, 32, 0.3);
+}
+
+.notes-area {
+  width: 100%;
+  flex: 1;
+  min-height: 120px;
+  resize: vertical;
+  border: 2px solid #a89f8d;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  background: rgba(250, 248, 240, 0.7);
+  box-sizing: border-box;
+  color: #3e3a2f;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .background-grid {
@@ -433,17 +473,11 @@ input[type="number"] {
 
 .background-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
 /* Responsive background row columns */
-@media (max-width: 1400px) {
-  .background-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 1000px) {
   .background-row {
     grid-template-columns: 1fr;
@@ -452,7 +486,7 @@ input[type="number"] {
 
 @media (max-width: 480px) {
   .background-row {
-    gap: 3px;
+    gap: 4px;
   }
 }
 
@@ -471,7 +505,7 @@ input[type="number"] {
 
 .background-area {
   width: 100%;
-  min-height: 52px;
+  min-height: 112px;
   resize: vertical;
   border: 2px solid #a89f8d;
   border-radius: 6px;
@@ -643,10 +677,46 @@ input[type="number"] {
   }
 
   .sheet-page {
-    padding: 0.75rem !important;
+    padding: 0.3rem !important;
     position: relative !important;
-    transform: scaleY(0.95);
-    transform-origin: top left;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 9px !important;
+  }
+
+  .sheet-header {
+    margin-top: 7vh !important;
+  }
+
+  .sheet-header,
+  .sheet-grid,
+  .notes-section,
+  .background-section {
+    page-break-inside: avoid !important;
+  }
+
+  .notes-section {
+    page-break-after: always !important;
+    min-height: 600px !important;
+    max-height: none !important;
+  }
+  
+  .notes-area {
+    min-height: 550px !important;
+  }
+
+  .background-section {
+    page-break-before: always !important;
+    page-break-after: avoid !important;
+    orphans: 1 !important;
+    widows: 1 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  
+  .background-section .background-grid {
+    margin-top: 80px !important;
   }
 
   .frame-top,
@@ -657,11 +727,23 @@ input[type="number"] {
     print-color-adjust: exact !important;
     opacity: 1 !important;
     z-index: 0 !important;
+    position: fixed !important;
+  }
+
+  .frame-top {
+    top: 8mm !important;
+  }
+
+  .frame-bottom {
+    bottom: 0mm !important;
+    transform: translateY(-8mm) !important;
   }
 
   .frame-left,
   .frame-right {
     background-image: var(--frame-vertical-short) !important;
+    top: calc(8mm + 28px) !important;
+    height: calc(100vh - 16mm - 56px) !important;
   }
 
   .coc-corner {
@@ -669,21 +751,25 @@ input[type="number"] {
     print-color-adjust: exact !important;
     opacity: 1 !important;
     z-index: 1 !important;
+    position: fixed !important;
   }
 
   .print-bg-image {
     display: block !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90% !important;
+    height: 90% !important;
     object-fit: contain !important;
+    object-position: center !important;
     opacity: 0.15 !important;
     z-index: 0 !important;
     filter: grayscale(100%) !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    pointer-events: none !important;
   }
 
   .sheet-header,
@@ -697,6 +783,10 @@ input[type="number"] {
   .player-form {
     margin-top: 0.05rem !important;
     gap: 0 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
   }
 
   .avatarBox,
@@ -716,43 +806,50 @@ input[type="number"] {
   }
 
   .sheet-header {
-    gap: 3px 4px !important;
+    gap: 2px 3px !important;
     background: transparent !important;
     border: 1px solid #111 !important;
-    border-radius: 8px !important;
-    margin-bottom: 0 !important;
+    border-radius: 6px !important;
+    margin-bottom: 0.1rem !important;
+    padding: 3px !important;
   }
 
   .sheet-header .cell {
-    padding: 2px 3px !important;
+    padding: 1px 2px !important;
     background: transparent !important;
     border: 1px solid rgba(0, 0, 0, 0.18) !important;
   }
 
   .sheet-header input {
-    padding: 2px 3px !important;
-    font-size: 10px !important;
+    padding: 1px 2px !important;
+    font-size: 8px !important;
     background: transparent !important;
   }
   /* media print */
   .sheet-grid {
-    gap: 0.5rem 0.9rem !important;
+    gap: 0.25rem 0.5rem !important;
     background: transparent !important;
     border: 1px solid #111 !important;
-    border-radius: 12px !important;
-    margin: 0.3rem 1.7rem 0 1.7rem !important;
+    border-radius: 8px !important;
+    margin: 0.1rem 1.5rem 0.1rem 1.5rem !important;
+    padding: 0.2rem !important;
   }
 
   .sheet-grid .field-header > span:first-child {
-    padding-left: 5px !important;
+    padding-left: 3px !important;
+    font-size: 8px !important;
   }
 
   .sheet-grid .field-header {
-    gap: 0.28rem !important;
+    gap: 0.2rem !important;
   }
 
   .sheet-grid .value-row {
-    gap: 3px !important;
+    gap: 2px !important;
+  }
+
+  .sheet-grid .field {
+    margin-bottom: 0.1rem !important;
   }
 
   .xp-buttons,
@@ -779,12 +876,12 @@ input[type="number"] {
 
   .sheet-header .statRow,
   .sheet-header .stat-row {
-    gap: 4px !important;
+    gap: 3px !important;
   }
 
   .sheet-header .statLabel,
   .sheet-header .stat-label {
-    font-size: 9px !important;
+    font-size: 8px !important;
   }
 
   .avatarImg,
@@ -798,17 +895,17 @@ input[type="number"] {
 
   .sheet-header input[type="number"],
   .sheet-header input[readOnly] {
-    width: 48px !important;
-    min-width: 42px !important;
-    max-width: 52px !important;
-    font-size: 9px !important;
+    width: 42px !important;
+    min-width: 38px !important;
+    max-width: 48px !important;
+    font-size: 8px !important;
     text-align: right !important;
-    padding: 2px 3px !important;
+    padding: 1px 2px !important;
     background: transparent !important;
   }
 
   .sheet-header .cell {
-    padding: 2px 3px !important;
+    padding: 1px 2px !important;
   }
 
   .sheet-header .statRow,
@@ -820,15 +917,15 @@ input[type="number"] {
     flex-wrap: wrap !important;
     max-width: 100% !important;
     justify-content: flex-start !important;
-    gap: 3px !important;
+    gap: 2px !important;
   }
 
   .value-row input {
-    width: 22px !important;
-    min-width: 18px !important;
+    width: 20px !important;
+    min-width: 16px !important;
     text-align: right !important;
-    font-size: 9px !important;
-    padding: 2px 3px !important;
+    font-size: 8px !important;
+    padding: 1px 2px !important;
     background: transparent !important;
   }
 
@@ -836,8 +933,80 @@ input[type="number"] {
     margin: 0.3rem 28px 0.3rem 28px !important;
     padding: 6px 8px !important;
     background: transparent !important;
+    page-break-before: always !important;
   }
-  .read-small,
+
+  .background-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 4px !important;
+  }
+
+  .background-row {
+    display: contents !important;
+  }
+
+  .background-cell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  .notes-section {
+    margin: 0.1rem 28px 0.1rem 28px !important;
+    padding: 4px 6px !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    flex-grow: 0 !important;
+    min-height: 80px !important;
+    max-height: 120px !important;
+  }
+
+  .notes-header {
+    font-size: 9px !important;
+  }
+
+  .notes-area {
+    font-size: 8px !important;
+    min-height: 60px !important;
+    max-height: 100px !important;
+    line-height: 1.2 !important;
+  }
+
+  .background-section {
+    margin: 0.2rem 28px 0.2rem 28px !important;
+    padding: 4px 6px !important;
+    background: transparent !important;
+    page-break-before: always !important;
+  }
+
+  .background-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 3px !important;
+  }
+
+  .background-row {
+    display: contents !important;
+  }
+
+  .background-cell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1px !important;
+  }
+
+  .background-label {
+    font-size: 8px !important;
+  }
+
+  .background-area {
+    font-size: 8px !important;
+    min-height: 40px !important;
+    line-height: 1.2 !important;
+  }
   .stat-box-input,
   .text-cell,
   .text-input,

@@ -225,22 +225,47 @@ const MUST_HAVE_SKILLS = new Set([
   "Throw",
 ]);
 
-// Background questions (3 columns x 3 rows for now, can expand dynamically)
+// Background questions (2 columns per row for better layout)
 const BACKGROUND_ROWS = [
   [
-    { key: "bagSurface", label: "Bag Surface" },
-    { key: "significantPeople", label: "Significant People" },
-    { key: "injuriesScarsPhobiesManias", label: "Injuries, Scars, Phobies, Manias" },
+    { key: "personalDescription", label: "Personal Description" },
+    { key: "traits", label: "Traits" },
   ],
   [
+    { key: "ideology", label: "Ideology" },
+    { key: "beliefs", label: "Beliefs" },
+  ],
+  [
+    { key: "bagSurface", label: "Bag Surface" },
     { key: "bagMiddle", label: "Bag Middle" },
-    { key: "treasuredPossessions", label: "Treasured Possesions" },
-    { key: "arcaneTomesSpellsArtifacts", label: "Arcane Tomes, Spells, Artifacts" },
   ],
   [
     { key: "bagDeep", label: "Bag Deep" },
+    { key: "significantPeople", label: "Significant People" },
+  ],
+  [
+    { key: "injuries", label: "Injuries" },
+    { key: "scars", label: "Scars" },
+  ],
+  [
+    { key: "phobies", label: "Phobies" },
+    { key: "manias", label: "Manias" },
+  ],
+  [
+    { key: "treasuredPossesions", label: "Treasured Possesions" },
+    { key: "arcaneTomes", label: "Arcane Tomes" },
+  ],
+  [
+    { key: "spells", label: "Spells" },
+    { key: "artifacts", label: "Artifacts" },
+  ],
+  [
     { key: "meaningfulLocations", label: "Meaningful Locations" },
     { key: "encountersWithStrangeEntities", label: "Encounters with Strange Entities" },
+  ],
+  [
+    { key: "inspiration", label: "Inspiration" },
+    { key: "alliesAndOrganisations", label: "Allies and Organisations" },
   ],
 ];
 const BACKGROUND_KEYS = BACKGROUND_ROWS.flat().map((c) => c.key);
@@ -1750,7 +1775,7 @@ function PlayerForm({ mode = "create", player = null, onCancel, onCreated, onUpd
           </div>
 
           {offlineMode && (
-            <div className="error" style={{ margin: "0 0 1rem 0", background: "linear-gradient(135deg, #d4d0b8, #c5c1a8)", border: "2px solid #8b7d6b", boxShadow: "0 0 15px rgba(139, 125, 107, 0.2)", color: "#3e3a2f" }}>
+            <div className="error print-hide" style={{ margin: "0 0 1rem 0", background: "linear-gradient(135deg, #d4d0b8, #c5c1a8)", border: "2px solid #8b7d6b", boxShadow: "0 0 15px rgba(139, 125, 107, 0.2)", color: "#3e3a2f" }}>
               {t("playerForm.offlineMessage")}
             </div>
           )}
@@ -2022,6 +2047,18 @@ function PlayerForm({ mode = "create", player = null, onCancel, onCreated, onUpd
             </div>
 
             {error && <div className="error">{error}</div>}
+
+            {/* Notes section */}
+            <div id="notes" className="notes-section">
+              <div className="notes-header">Notes</div>
+              <textarea
+                name="notes"
+                value={form.notes ?? ""}
+                onChange={(e) => handleTextChange("notes", e.target.value)}
+                className="notes-area"
+                placeholder="Add your notes here..."
+              />
+            </div>
 
             {/* Background questions */}
             <div id="background" className="background-section">
