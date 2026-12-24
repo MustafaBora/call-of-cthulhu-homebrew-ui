@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { API_BASE_URL } from "./config";
+import { API_BASE_URL, queuedApiUrl } from "./config";
 
 const ConnectivityContext = createContext({
   offlineMode: false,
@@ -79,7 +79,7 @@ export const ConnectivityProvider = ({ children }) => {
 
     for (const item of current) {
       try {
-        const resp = await fetchWithTimeout(item.url, {
+        const resp = await fetchWithTimeout(queuedApiUrl(item.url), {
           method: item.method,
           headers: item.headers,
           body: item.body,
